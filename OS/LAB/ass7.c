@@ -112,8 +112,11 @@ static void run_producer(SharedData *shm) {
         shm->buffer[pos] = item;
         shm->in = (shm->in + 1) % BUFFER_SIZE;
         shm->produced_count++;
-
+        int val;
+        sem_getvalue(&shm->empty_slots,&val);
+        
         printf("Producer: Produced %c at buffer position %d\n", item, pos);
+        if(val==0) printf("Buffer is FULL \n");
         fflush(stdout);
 
         sem_post(&shm->mutex);       /* Leave critical section */
@@ -122,6 +125,7 @@ static void run_producer(SharedData *shm) {
 }
 
 static void run_consumer(SharedData *shm, char consumed_seq[]) {
+    sleep(2);
     for (int i = 0; i < TOTAL_ITEMS; i++) {
         sem_wait(&shm->full_slots);  /* Wait until data is available */
         sem_wait(&shm->mutex);       /* Enter critical section */
