@@ -42,8 +42,8 @@
 #include <unistd.h>
 
 #define SHM_NAME    "/prod_cons_shm"
-#define BUFFER_SIZE 8
-#define TOTAL_ITEMS 26
+#define BUFFER_SIZE 15
+#define TOTAL_ITEMS 
 
 typedef struct {
     char buffer[BUFFER_SIZE];
@@ -125,7 +125,7 @@ static void run_producer(SharedData *shm) {
 }
 
 static void run_consumer(SharedData *shm, char consumed_seq[]) {
-    sleep(2);
+    
     for (int i = 0; i < TOTAL_ITEMS; i++) {
         sem_wait(&shm->full_slots);  /* Wait until data is available */
         sem_wait(&shm->mutex);       /* Enter critical section */
