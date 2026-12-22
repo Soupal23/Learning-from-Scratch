@@ -1,0 +1,22 @@
+*{
+    background-color: black;
+    color: white;
+    padding: 10px 10px;
+    border-radius: 10px;
+    margin: 10px 10px;
+    border-color: aliceblue;
+    border-width: 2px;
+}
+
+.image{
+    border-radius: 100px;
+    border-color: rgb(223, 130, 16);
+    border-width: 5px;
+    border-style: solid;
+}
+
+.ingredientElement{
+    margin: 0px;
+    padding: 0px 0px;
+    border-radius: 0px;
+}
